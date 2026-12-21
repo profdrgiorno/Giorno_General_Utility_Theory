@@ -1,0 +1,846 @@
+% =====================================================================
+% Giorno_Paper_VIII_v25.tex
+% Paper VIII -- theory with a physical-side illustration (one self-contained file; all references
+% written out at the end). Compile twice with pdflatex.
+% =====================================================================
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage[round,authoryear]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{prediction}{Prediction}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\E}{\mathbb{E}}
+
+\title{\textbf{A General Utility Theory:}\\[3pt]
+\Large The Superstatistics of Physics and Economics}
+\author{J. Giorno, PhD\\[2pt]
+\small Graduate Program in Economics, Maring\'a State University (UEM), Brazil\\
+\small PhDRisk Ltda, Maring\'a, Brazil}
+\date{Paper VIII --- Version 25 --- 19 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+A leaf falls on a river. The river is fed by streams; it swells with heavy rains and shrinks in droughts. When the river is deep the leaf floats calmly; when it runs low the leaf is thrown from stone to stone. I show that this simple image contains a general theory that joins physics and economics. In physics it is the road from Brown's pollen and Einstein's calm liquid to the superstatistics of fluctuating media and the Brownian yet non-Gaussian motion found in modern experiments. In economics the leaf is the price, the river is market liquidity, and the streams are the traders who supply it. The theory is one mathematical structure, a Gamma superstatistics: a simple law averaged over a slowly fluctuating Gamma parameter. Put on the Gaussian law of returns, it gives fat tails with Tsallis index $q_r$; put on the exponential law of marginal utility, it gives a new reading of preferences with index $q_u$. On the risk side, I prove that when liquidity follows Feller's square-root process, returns are $q$-Gaussian and the Feller no-drought condition holds exactly when $q_r<5/3$, the point where return variance stays finite; and I generalise the calm river of the classical models to a river whose streams change regime. On the side of fear, I show that the Giorno--Tsallis utility is exactly an average of constant-absolute-risk-aversion investors whose risk aversion is Gamma-distributed with mean $A$ and shape $\eta$; CARA, CRRA ($\eta=A$) and the polynomial utilities are special cases, and the test of CRRA is one equation. Above it stands the General Giorno Utility, an average of CARA over any law of fear, whose three universality classes ($\chi^2$, inverse $\chi^2$, lognormal) tie temperance to prudence by three different laws, so that the class of fear can be tested; on returns the same three classes are the Student-$t$, variance gamma and lognormal-clock models. The theory contains, as special cases, Einstein's Brownian motion, Beck's superstatistics, Feller's process, Clark's subordination, the 3/2 volatility process, regime switching, and the utilities of decision theory from CARA to mixed risk aversion. On a century of daily S\&P~500 returns (1928--2026), a single river gives $q_r=1.57$, close to the drought limit; two regimes give 1.29 in calm and 1.42 in stress, with a likelihood ratio of 4,098, so the single river is an illusion of mixing. A real-time stress index built from the regimes dates 28 stress episodes, and 14 of the 15 worst days of the century came when the market was already in stress the day before. The order of fear, $q_u$, is left open for future research.
+\end{abstract}
+
+% =====================================================================
+\section{Introduction: a leaf on the river}\label{sec:intro}
+% =====================================================================
+
+A leaf falls on a river. Every small wave pushes it a little. Sometimes it floats calmly for a long time; sometimes it is thrown from stone to stone. Why?
+
+This image is not taken from a book. I love fishing, and over many years I have travelled to the rivers of the Pantanal. From the boat I watched leaves drift. On a deep, calm river a leaf floats quietly for hours. After a dry season the same river runs low, and the same leaf is thrown from stone to stone. After heavy rains the river changes again. The leaf is the same and the wind is the same. What changes is the water. The Pantanal is known for exactly this: a flood pulse that fills the plains every rainy season and leaves them dry every dry season, fed slowly by rains far upstream, with severe droughts in some years. In the summer of 1827 Robert Brown looked at pollen through a microscope and asked why its particles moved; he published what he saw the next year, in \emph{A brief account of microscopical observations made in the months of June, July and August 1827} \citep{Brown1828}. I looked at a leaf from a boat and asked why it moves differently in different seasons.
+
+Because the river is not always the same river. It is fed by streams, and the streams do not pour evenly. In the rainy season they pour a lot; after heavy rains the river swells. In the dry season they pour little; in a drought the river runs so low that the stones appear. When the river is deep, the waves are small compared with the water, and the leaf moves gently. When the river is low, the same wind throws the leaf around violently.
+
+What does this have to do with physics? Everything. Two centuries ago, in 1827, the botanist Robert Brown looked through a microscope at particles from pollen grains floating in water and saw them dance without rest \citep{Brown1828}. That dance became Brownian motion, and its explanation, by Einstein, became one of the foundations of modern physics. But Einstein's liquid was a calm liquid, the same everywhere and at every moment: a river that never changes. Modern experiments have found what happens when the liquid itself changes. The particle still spreads as Einstein predicted, yet its moves are no longer the bell curve he derived; they have fat tails. Physics explains this with a liquid whose conditions fluctuate slowly. That is the river with streams.
+
+And what does it have to do with economics? Everything again. The leaf is the price. The river is liquidity, the depth of the market: the deeper the book of orders, the less a given order moves the price. The streams are the traders who supply that liquidity, steadily on average but irregularly from day to day. A deep market absorbs news quietly; a thin market turns the same news into a large move. Heavy rains are surges of liquidity; droughts are the moments when liquidity disappears. And there is a second river, inside people: the fear with which investors face a crash. Some investors fear a fall a little, others a lot. What the market shows is the average of all of them.
+
+So the question of this paper is simple. Can one theory describe the leaf on the river in physics, the price on liquidity in markets, and the fear of investors in economics? My answer is yes. One mathematical structure, a Gamma superstatistics, contains all three. In what follows I first place the idea in the history of physics (Section~\ref{sec:physics}) and of economics (Section~\ref{sec:economics}), so that the reader can see, before any theorem, which parts are known and which are new (Section~\ref{sec:new}). Then I state the general theory (Section~\ref{sec:general}), apply it to risk, the river of liquidity (Section~\ref{sec:risk}), and to fear, the river of preferences (Section~\ref{sec:fear}), and take it to a century of S\&P~500 returns (Section~\ref{sec:physical}). Predictions, the place of the paper in the Giorno--Tsallis programme and the conclusion follow.
+
+% =====================================================================
+\section{The river in physics: what is known}\label{sec:physics}
+% =====================================================================
+
+How did physics come to the river? Step by step, over two centuries.
+
+\paragraph{The dance of the pollen.} In the summer of 1827 the botanist Robert Brown watched particles from pollen grains suspended in water and saw them move without rest \citep{Brown1828}. He showed that the motion was not life: dead and inorganic particles danced too. He could describe the dance, but not explain it.
+
+\paragraph{The calm liquid.} In 1905 Einstein explained Brown's dance \citep{Einstein1905}. A particle is hit by the molecules of the liquid from every side, and its displacement spreads as a bell curve, a Gaussian law, whose width grows with time. The speed of spreading is one number, the diffusion coefficient $D=k_BT/(6\pi\zeta r)$, set by the temperature $T$, the viscosity $\zeta$ and the size $r$ of the particle. One number gives one Gaussian. Einstein's liquid is the calm river: the same water everywhere, at every moment.
+
+\paragraph{A chain without memory.} One year after Einstein, in 1906, Andrei Markov studied sequences of events in which each step depends only on the step before \citep{Markov1906}. These Markov chains carry the idea that the future depends on the present, not on the whole past. Every model in this paper is Markov in this sense.
+
+\paragraph{The calculus of the dance.} In 1944 Kiyosi It\^o built the stochastic integral \citep{Ito1944}, the calculus with which one writes how a Brownian quantity changes in time. It\^o's calculus is the language of every equation of motion in this paper, and the language of the dissertation from which the Giorno--Tsallis programme started.
+
+\paragraph{The river that never runs dry.} In 1951 William Feller studied a diffusion whose noise shrinks as the quantity approaches zero, the square-root process \citep{Feller1951}. He showed that it never reaches zero when a simple ratio, which I call the Feller ratio, is at least one, and that its long-run law is the Gamma law. This is the law of the streams: water that cannot be negative, is pulled back to a normal level, and is never exhausted when the steady inflow beats the irregularity of the pouring.
+
+\paragraph{Liquids that change.} In 2003 Christian Beck and Ezechiel Cohen asked what happens when the temperature of Einstein's liquid is not fixed but fluctuates slowly \citep{BeckCohen2003}. The particle follows Einstein's Gaussian at each moment, but the observed law is the Gaussian averaged over the fluctuating condition: a superstatistics. When the inverse temperature follows a Gamma law, the average is exactly a Tsallis $q$-Gaussian \citep{Tsallis1988}, with fat, power-law tails.
+
+\paragraph{Almost normal, but not normal.} In 2009 Granick and coworkers tracked beads in complex liquids and found something Einstein's theory could not explain \citep{WangAnthonyBaeGranick2009}: the spread grew exactly as Einstein predicted, yet the displacements were far from Gaussian. They called it ``anomalous yet Brownian'' diffusion; it is now called Brownian yet non-Gaussian. \citet{ChubynskySlater2014} explained it with a diffusion coefficient that itself diffuses, and \citet{ChechkinSenoMetzlerSokolov2017} showed that this diffusing diffusivity is equivalent to superstatistics at times shorter than the memory of the liquid, and gives way to a Gaussian at longer times.
+
+\paragraph{What physics has not done.} Physics has a river whose water fluctuates. It does not have a river whose seasons change, so that the law of the water itself switches between a rainy regime and a dry one. And it does not, of course, give the water an economic meaning.
+
+% =====================================================================
+\section{The river in economics: what is known}\label{sec:economics}
+% =====================================================================
+
+How did economics come to the same river? From two sides: the behaviour of markets and the theory of utility.
+
+\subsection{Market conditions: the leaf and the water}
+
+\paragraph{The random walk of prices.} In 1900, five years before Einstein, Louis Bachelier described prices as a random walk with Gaussian steps \citep{Bachelier1900}. This is Einstein's calm liquid in a market: the leaf on a river that never changes.
+
+\paragraph{Fat tails.} In 1963 Benoit Mandelbrot showed that price changes have far fatter tails than the Gaussian law allows \citep{Mandelbrot1963}. Large moves are much more frequent than a calm river would produce. Since then, Student-$t$ and Tsallis $q$-Gaussian laws have become standard descriptions of returns.
+
+\paragraph{Trading as the clock.} In 1973 Peter Clark explained fat tails by letting the amount of trading set the clock of the market: more trading, more time passes for the price \citep{Clark1973}. His returns are Gaussian in trading time and fat-tailed in calendar time. In the river, the water is the clock.
+
+\paragraph{The square-root process in finance.} Feller's process entered finance with the model of interest rates of \citet{CoxIngersollRoss1985}, and square-root dynamics became standard for quantities that must stay positive.
+
+\paragraph{Regimes.} In 1989 James Hamilton showed that economic series switch between regimes, such as expansion and recession, following a Markov chain \citep{Hamilton1989}. In markets, calm and stressed regimes are now standard. In the river, these are the seasons.
+
+\paragraph{Superstatistics of share prices.} Physicists have applied superstatistics to stock indices, including the S\&P~500 and the Dow Jones \citep{VanderStraetenBeck2009}. The leaf has already been put on a fluctuating river; what the water means, and why it never runs dry, has not been asked.
+
+\subsection{Utility theory: the river of fear}
+
+\paragraph{Risk aversion.} \citet{Pratt1964} and \citet{Arrow1965} measured how much an investor dislikes risk by the curvature of utility, $A=-Wu''/u'$. The constant-absolute (CARA) and constant-relative (CRRA) risk-aversion utilities became the workhorses of finance.
+
+\paragraph{Prudence and temperance.} \citet{Kimball1990,Kimball1992} went to higher derivatives: prudence, the dislike of downside risk, and temperance, the dislike of fat tails. Under CRRA all three are tied to one number: risk aversion $\gamma$, prudence $\gamma+1$, temperance $\gamma+2$. Fear of a crash is fixed before any price is seen.
+
+\paragraph{Higher moments in prices.} The three-moment CAPM of \citet{KrausLitzenberger1976}, conditional skewness in \citet{HarveySiddique2000}, the co-kurtosis CAPM of \citet{FangLai1997} and the nonlinear pricing kernels of \citet{Dittmar2002} showed that investors price skewness and kurtosis, not only variance.
+
+\paragraph{Utilities as mixtures of exponentials.} \citet{Merton1971} used the HARA family, whose marginal utility is a power of a linear function of wealth. \citet{BrockettGolden1987} and \citet{CaballePomansky1996} showed that the utilities whose derivatives alternate in sign, which include all the common ones, are averages of exponential (CARA) utilities, by a theorem of \citet{Bernstein1929}. The mathematics of an average over investors is therefore known.
+
+\paragraph{What economics has not done.} Economics has fat tails, regimes and mixtures of utilities, but in separate places. It has not said where fat tails come from in terms of liquidity, nor that the Feller condition on liquidity decides whether return variance is finite; it has not let the river of liquidity change its season; and it has not read the average of investors' risk aversions as a superstatistics, the same structure as Beck's fluctuating liquid.
+
+% =====================================================================
+\section{What is known and what is new}\label{sec:new}
+% =====================================================================
+
+So that the reader can always tell which part of the theory comes from others and which part is mine, I list them here.
+
+\paragraph{Known, and used.}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Brownian motion and Einstein's Gaussian law; Markov chains; It\^o's calculus.
+\item Feller's square-root process, its Gamma stationary law and its boundary condition.
+\item Superstatistics: a Gaussian with Gamma-distributed inverse temperature is a Tsallis $q$-Gaussian; Brownian yet non-Gaussian diffusion and its time-scale condition.
+\item Fat-tailed returns, Clark's trading clock, regime switching, superstatistics of share prices.
+\item Risk aversion, prudence and temperance; CARA, CRRA and HARA, including HARA pricing kernels with a fitted shape parameter; utilities as mixtures of exponentials; experimental and household measures of prudence.
+\end{itemize}
+
+\paragraph{New in this paper.}
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \textbf{One general theory} (Section~\ref{sec:general}): a single Gamma superstatistics that contains, as special cases, the models listed above in physics, probability, finance and decision theory, arranged in two ladders of generality, one for risk and one for fear.
+\item \textbf{The General Giorno Utility} (Section~\ref{sec:giornogeneral}): utility as an average of CARA over any law of fear, sorted into the three universality classes of superstatistics ($\chi^2$, inverse $\chi^2$, lognormal), with prudence and temperance as moments of fear and a test of the class; on the risk side the same classes give the Student-$t$, variance gamma and lognormal-clock models of returns, until now treated as rivals.
+\item \textbf{The economic meaning of the water} (Section~\ref{sec:risk}): liquidity as the depth of the river, and the Feller condition as a no-drought condition on liquidity, equivalent to finite return variance and to $q_r<5/3$.
+\item \textbf{A river whose seasons change} (Section~\ref{sec:risk}): the general case in which the law of liquidity itself switches regime, with its own Feller ratio and tail index in calm and in stress; the calm river of the classical models is its special case.
+\item \textbf{Superstatistics of fear} (Section~\ref{sec:fear}): the Giorno--Tsallis utility read as an average of CARA investors with Gamma-distributed risk aversion, whose shape $\eta$ is an order of preferences that data can estimate, and the test of CRRA as the single equation $\eta=A$.
+\item \textbf{Evidence} (Section~\ref{sec:physical}): on a century of S\&P~500 returns, the single river is rejected in favour of two seasons, and a real-time stress index dates the market's stress episodes.
+\end{enumerate}
+
+
+\paragraph{A note on names.} Two names are used in this paper, and they mean different things. The \emph{General Giorno Utility} is the whole family: marginal utility as an average of CARA over any law of fear, with its three universality classes (Section~\ref{sec:giornogeneral}). The \emph{Giorno--Tsallis utility} is one class inside it, the $\chi^2$ (Gamma) class, named in honour of Tsallis, whose index $q$ it carries; CRRA lies inside the Giorno--Tsallis class, and CARA is the calm case at the bottom of the whole family.
+
+% =====================================================================
+\section{A general theory: one superstatistics for risk and for fear}\label{sec:general}
+% =====================================================================
+
+Sections~\ref{sec:physics} and \ref{sec:economics} showed the same river in physics and in economics. This section states its mathematics once, in general, and shows how many of the models met there it contains. Sections~\ref{sec:risk} and \ref{sec:fear} then apply it to risk and to fear. I write it so that a reader from any field can follow it.
+
+\subsection{The idea in plain words}
+
+Many things in nature and in markets follow a simple law when the conditions around them are fixed, and a more complicated law when those conditions change slowly. A particle in a liquid at fixed temperature spreads as a Gaussian; in a liquid whose temperature drifts, it does not. A price in a market with fixed liquidity moves as a Gaussian; in a market whose liquidity rises and falls, it does not. An investor with fixed risk aversion has an exponential (CARA) attitude to risk; a market of investors whose risk aversion differs does not. In each case there is a \emph{fast} law, which holds when the conditions are fixed, and a \emph{slow} parameter, which describes the conditions. What we observe is the fast law averaged over the slow parameter. This is superstatistics.
+
+\subsection{The general statement}
+
+\begin{definition}[Superstatistics]\label{def:super}
+Let $\beta\ge0$ be a slow parameter with distribution $f(\beta)$, and let $k(x\mid\beta)$ be a fast kernel. The observed law is the average
+\begin{equation}
+p(x)=\int_0^\infty k(x\mid\beta)\,f(\beta)\,d\beta .
+\label{eq:super}
+\end{equation}
+The construction is valid when $\beta$ moves slowly compared with the time over which $x$ is observed.
+\end{definition}
+
+Two kernels cover everything in this paper: the \emph{Gaussian kernel} $k(x\mid\beta)\propto\sqrt\beta\,e^{-\beta x^2/2}$, for returns, in which $\beta$ is a precision; and the \emph{exponential kernel} $k(x\mid\beta)=e^{-\beta x}$, for marginal utility, in which $\beta$ is a risk aversion. One mixing law covers them: the Gamma law with shape $a$, which is the stationary law of Feller's square-root process.
+
+\begin{theorem}[Gamma superstatistics]\label{thm:general}
+Let $\beta$ be Gamma-distributed with shape $a>0$ and mean $\bar\beta$.
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=2pt]
+\item \emph{Gaussian kernel (risk).} The observed law is Student-$t$ with $\nu=2a$ degrees of freedom, a Tsallis $q$-Gaussian with $q=1+2/(2a+1)$. Its variance is finite if and only if $a>1$.
+\item \emph{Exponential kernel (fear).} The observed law is $\big(1+\bar\beta x/a\big)^{-a}$, a Tsallis $q$-exponential, which is the Giorno--Tsallis tilt with order $\eta=a$ and risk aversion $A=\bar\beta$.
+\item \emph{Dynamics.} If $\beta$ follows Feller's process $d\beta=\kappa(\theta-\beta)dt+\sigma\sqrt\beta\,dW$, its stationary law is Gamma with $a=2\kappa\theta/\sigma^2$, and $\beta$ never reaches zero if and only if $a\ge1$.
+\item \emph{Limits.} As $a\to\infty$ the slow parameter stops fluctuating, and the observed law returns to the fast law: the Gaussian in (i), the exponential in (ii).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) is Lemma~\ref{lem:feller}(ii)--(iii). (ii) is the Laplace transform of the Gamma law, Proposition~\ref{prop:super}. (iii) is Lemma~\ref{lem:feller}(i) and \citet{Feller1951}. (iv) A Gamma law with shape $a$ and fixed mean has coefficient of variation $1/\sqrt a\to0$.
+\end{proof}
+
+In words: \emph{one Gamma law, put on a Gaussian, gives the fat tails of risk; put on an exponential, it gives the shape of fear; and when it comes from Feller's process, its shape is the no-drought ratio.}
+
+\subsection{Every case the theory contains}
+
+The theory is general because each of the following models is one of its special cases, obtained by choosing the slow parameter, the kernel and the mixing law.
+
+\paragraph{Physics.}
+\begin{enumerate}[label=(P\arabic*),leftmargin=*,itemsep=2pt]
+\item \textbf{Einstein's Brownian motion} \citep{Einstein1905}. The resistance of the liquid is fixed, so the mixing law is a single point ($a\to\infty$). Result: the Gaussian law. This is the \emph{calm liquid}, the most special case of all.
+\item \textbf{Superstatistics} \citep{BeckCohen2003}. The inverse temperature is Gamma-distributed. Result: Tsallis $q$-Gaussian and $q$-exponential laws, Theorem~\ref{thm:general}(i)--(ii) with a physical meaning.
+\item \textbf{Anomalous yet Brownian diffusion} \citep{WangAnthonyBaeGranick2009}. The experimental fact the theory explains: spread grows as Einstein predicted, but displacements are not Gaussian.
+\item \textbf{Diffusing diffusivity} \citep{ChubynskySlater2014,ChechkinSenoMetzlerSokolov2017}. The diffusion coefficient itself, not its inverse, fluctuates. This is the \emph{clock} reading: with an exponential law for the coefficient it gives Laplace tails. Its time-scale result, superstatistics at short times and a Gaussian at long times, is the validity condition of Definition~\ref{def:super}.
+\end{enumerate}
+
+\paragraph{Probability.}
+\begin{enumerate}[label=(M\arabic*),leftmargin=*,itemsep=2pt]
+\item \textbf{Feller's square-root process} \citep{Feller1951}, also used by \citet{CoxIngersollRoss1985}. The dynamics that produce the Gamma mixing law, Theorem~\ref{thm:general}(iii). The Feller condition is the no-drought condition.
+\item \textbf{Bernstein's theorem} \citep{Bernstein1929}. Every function whose derivatives alternate in sign is an average of exponentials over \emph{some} mixing law. This is the widest version of Theorem~\ref{thm:general}(ii): any mixing law, not only Gamma.
+\end{enumerate}
+
+\paragraph{Returns and markets.}
+\begin{enumerate}[label=(R\arabic*),leftmargin=*,itemsep=2pt]
+\item \textbf{Normal returns} (the classical random walk of prices). Liquidity fixed, $a\to\infty$: the calm river.
+\item \textbf{Student-$t$ and $q$-Gaussian returns} \citep{Tsallis1988}. Market depth is Gamma-distributed (Lemma~\ref{lem:feller}), so returns have the tail index $q_r=1+2/(2a+1)$.
+\item \textbf{Subordinated returns} \citep{Clark1973}. Liquidity as the clock instead of the depth: kurtosis $3(1+1/a)$ and exponential tails. The market counterpart of (P4).
+\item \textbf{The 3/2 volatility process.} The variance of the calm river, $v=1/\lambda$, equation \eqref{eq:32}. Its variance explodes exactly when the Feller condition fails.
+\item \textbf{One-factor stochastic volatility.} One river, one Feller ratio, one tail index: the calm-river special case of Section~\ref{sec:physical}.
+\item \textbf{Superstatistics of share prices} \citep{VanderStraetenBeck2009}. The application of (P2) to stock indices.
+\item \textbf{Regime-switching returns} \citep{Hamilton1989}. The mixing law itself switches between calm and stress: a superstatistics of superstatistics, with a Feller ratio $a_s$ and a tail index $q_{r,s}$ in each regime. This is the general case of this paper, and the one the S\&P~500 data select (Section~\ref{sec:physical}).
+\item \textbf{The stress index.} The real-time probability of the stressed regime: the date at which the river runs closer to drought.
+\end{enumerate}
+
+\paragraph{Preferences.}
+\begin{enumerate}[label=(U\arabic*),leftmargin=*,itemsep=2pt]
+\item \textbf{CARA utility.} Every investor has the same risk aversion: mixing law a single point, $\eta\to\infty$.
+\item \textbf{CRRA utility.} Risk aversion Gamma-distributed with shape equal to its mean, $\eta=A$: its dispersion is tied to its level.
+\item \textbf{The Giorno--Tsallis utility} (HARA). Risk aversion Gamma-distributed with free shape $\eta$: Proposition~\ref{prop:super}. The test of CRRA is $\eta=A$.
+\item \textbf{Mixed risk aversion} \citep{BrockettGolden1987,CaballePomansky1996}. Any mixing law for risk aversion, by Bernstein's theorem (M2): the widest class, in which every derivative of utility alternates in sign, so risk aversion, prudence, temperance and every higher attitude all have the conventional signs.
+\item \textbf{Polynomial utilities} (quadratic, cubic, quartic). The values $\eta=-1,-2,-3$ of the order. They lie \emph{outside} the mixture class, because their derivatives stop alternating; they are boundary cases. The quartic \citep{Dittmar2002} is still useful, because it is the one member that frees temperance from prudence (Section~\ref{sec:quartic}).
+\end{enumerate}
+
+\paragraph{The programme.}
+\begin{enumerate}[label=(G\arabic*),leftmargin=*,itemsep=2pt]
+\item \textbf{The Gamma boundary distribution} of the 1993 dissertation on the quantum of knowledge, derived with It\^o calculus: the same Gamma law that is the stationary law of (M1).
+\item \textbf{Two Tsallis indices}: $q_r$ for the shape of risk, from Gamma-distributed liquidity, and $q_u$ for the shape of fear, from Gamma-distributed risk aversion.
+\end{enumerate}
+
+\subsection{The General Giorno Utility: one river, three classes}\label{sec:giornogeneral}
+
+Why stop at the Gamma law? Physics did not. \citet{BeckCohenSwinney2005} found that the fluctuating medium of most experimental data falls into three universality classes: $\chi^2$ superstatistics, which is Tsallis statistics; inverse $\chi^2$ superstatistics; and lognormal superstatistics. A $\chi^2$ law with $n$ degrees of freedom is a Gamma law with shape $n/2$, so the Gamma superstatistics of this paper is the $\chi^2$ class, with $n=2a$ for liquidity and $n=2\eta$ for fear. What happens if fear follows the other two classes?
+
+\paragraph{Definition (General Giorno Utility).} Let risk aversion be $A\,g$, where $g>0$ has any law $f$ with mean one. The General Giorno Utility is the utility whose jump tilt, the marginal utility of a return $R$ relative to $R=0$, is the average of CARA tilts:
+\begin{equation}\label{eq:giornogeneral}
+\psi_f(R)\;=\;\int_0^\infty e^{-A g R}\,f(g)\,dg .
+\end{equation}
+The mathematics of such averages is known \citep{Bernstein1929,BrockettGolden1987,CaballePomansky1996}; what is new is reading $f$ as the law of a fluctuating medium of fear, sorting it into the classes of physics, and making the class testable.
+
+\begin{proposition}[Prudence and temperance are moments of fear]\label{prop:moments}
+At the reference point $R=0$, the General Giorno Utility has risk aversion $A$, prudence $\Pi=A\,\mathrm{E}[g^2]$ and temperance $T=A\,\mathrm{E}[g^3]/\mathrm{E}[g^2]$. Hence $A\le\Pi\le T$ for every law $f$, with equality only when $g$ is constant, which is CARA.
+\end{proposition}
+
+\noindent Differentiating \eqref{eq:giornogeneral} under the integral gives $-\psi'/\psi=A\,\mathrm{E}[g]$, $-\psi''/\psi'=A\,\mathrm{E}[g^2]/\mathrm{E}[g]$ and $-\psi'''/\psi''=A\,\mathrm{E}[g^3]/\mathrm{E}[g^2]$ at $R=0$; the inequalities are those of the moments of a positive variable. In words: an investor who fears a fall is prudent and temperate in proportion to how much fear varies across the market. Each class then ties temperance to prudence by its own law:
+\begin{center}\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Law of fear $f$ & Class & Utility & Temperance \\
+\midrule
+point mass & calm medium & CARA & $T=\Pi=A$ \\
+Gamma ($\chi^2$, $n=2\eta$) & Tsallis & Giorno--Tsallis; CRRA if $\eta=A$ & $T=2\Pi-A$ \\
+inverse Gamma (inv.\ $\chi^2$) & Bessel & $\propto(\beta s)^{\alpha/2}K_\alpha(2\sqrt{\beta s})$, $s=AR$ & $T=A\Pi/(2A-\Pi)$ \\
+lognormal & lognormal & no closed form & $T=\Pi^2/A$ \\
+regime mixture & regime & mixture of the above & by regime \\
+\bottomrule
+\end{tabular}
+\end{center}
+Here the inverse Gamma law has shape $\alpha>3$ and scale $\beta=\alpha-1$, and $K_\alpha$ is the modified Bessel function. The three relations are checked numerically: with $A=3$, a Gamma law of shape $2.5$ gives $\Pi=4.2$ and $T=5.4$; an inverse Gamma of shape 6 gives $\Pi=3.75$ and $T=5$; a lognormal with log-standard deviation $0.4$ gives $\Pi=3.5205$ and $T=4.1314$, each on its own line and off the other two. So the class of fear is testable: estimate $(A,\Pi,T)$ and see which line it lies on. The cubic, quartic and other polynomial utilities ($\eta<0$) lie outside: they are not averages of CARA but approximations to them.
+
+\paragraph{The same three classes on the river of liquidity.} Put the Gaussian law of returns, instead of the exponential tilt, on the same three classes of the precision $\lambda$, and the classic models of returns appear one by one. A $\chi^2$ precision gives the Student-$t$ of \citet{Praetz1972}, the Tsallis $q$-Gaussian of the Feller river (Lemma~\ref{lem:feller}). An inverse $\chi^2$ precision is a Gamma variance, the variance gamma model of \citet{MadanSeneta1990}. A lognormal precision is the lognormal clock of \citet{Clark1973}. These models were proposed by different authors, at different times, as rivals. Here they are one river, differing only in the law of its water.
+
+\paragraph{One river.} Everyone has studied a piece: physicists the fluctuating liquid, statisticians the mixtures, financial economists the fat tails, decision theorists the mixtures of risk aversion. No one has seen the whole river. The General Giorno Utility and its twin on the risk side put the pieces in one place: one superstatistics, three universality classes, two sides, risk and fear, and seasons that change. That is the general theory of this paper.
+
+\subsection{Two ladders of generality}
+
+The cases form two ladders, each step containing the one below it:
+\[
+\underbrace{\text{Einstein}}_{\text{fixed medium}}\;\subset\;\underbrace{\text{superstatistics}}_{\text{Gamma medium}}\;\subset\;\underbrace{\text{regime superstatistics}}_{\text{Gamma medium that switches regime}}
+\qquad\text{(risk)}
+\]
+\[
+\underbrace{\text{CARA}}_{\text{one risk aversion}}\;\subset\;\underbrace{\text{CRRA}}_{\text{Gamma, shape }A}\;\subset\;\underbrace{\text{Giorno--Tsallis}}_{\text{Gamma, free shape }\eta}\;\subset\;\underbrace{\text{General Giorno Utility}}_{\text{any mixing law}}
+\qquad\text{(fear)}
+\]
+The highest step on the risk ladder, a medium that switches regime, the reading of the fear ladder as superstatistics with an estimable order, and the sorting of both ladders into the three universality classes of physics are the contributions of this paper. The top step of the fear ladder is, as mathematics, the mixed risk aversion of \citet{CaballePomansky1996}; read as superstatistics, it is the General Giorno Utility. The other steps are known, and the theory connects them.
+
+\subsection{What the theory does not yet do}
+
+Two questions remain open, and I state them so that others can take them up. First, the two ladders share their mathematics, but neither $q$ is derived from the other: a theory that explains \emph{why} the shape of risk and the shape of fear move together would complete the unification. Second, the risk ladder has been taken to the data in this paper, and the fear ladder has not: the order $\eta$, and so $q_u$, remains to be estimated.
+
+% =====================================================================
+\section{The risk side: the river of liquidity}\label{sec:risk}
+% =====================================================================
+
+This section applies the general theory to returns. Known results are cited as they appear; what is new is the meaning of the water, the no-drought equivalence and the river whose seasons change.
+
+Return to the river of the introduction. The leaf is the price and the water is market depth. Why should returns be $q$-Gaussian at all, and what decides whether their tails are tame or wild? Let $\lambda_t$ be the precision of returns, the inverse of their variance, and read it as market depth. Depth is supplied and withdrawn over time, it cannot fall below zero, and it is pulled back toward a normal level. The natural law of motion for such a quantity is the square-root diffusion of \citet{Feller1951}, the same process that \citet{CoxIngersollRoss1985} use for interest rates:
+\begin{equation}
+d\lambda_t=\kappa(\theta-\lambda_t)\,dt+\sigma\sqrt{\lambda_t}\,dW_t,\qquad a\equiv\frac{2\kappa\theta}{\sigma^2}.
+\label{eq:feller}
+\end{equation}
+Here $\theta$ is normal depth, $\kappa$ the speed at which depth returns to it, and $\sigma$ how violently depth is supplied and withdrawn. The ratio $a$ compares the pull back to normal depth with the size of liquidity shocks. \citet{Feller1951} showed that zero is never reached when $2\kappa\theta\ge\sigma^2$, that is, when $a\ge1$. In the river, $\kappa\theta$ is the steady inflow of the streams and $\sigma^2$ the irregularity of their pouring. The Feller condition is a \emph{no-drought condition}: the river never runs dry when the steady inflow beats the irregularity of the pouring.
+
+\begin{lemma}[Liquidity and the tail index]\label{lem:feller}
+Suppose depth $\lambda_t$ follows \eqref{eq:feller} and moves slowly relative to the return interval, so that a return is normal given the depth at which it occurs, $Y\mid\lambda\sim N(0,1/\lambda)$. Then:
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=1pt]
+\item the stationary law of depth is $\mathrm{Gamma}(a)$, with shape $a$ and rate $2\kappa/\sigma^2$;
+\item unconditional returns are Student-$t$ with $\nu=2a$ degrees of freedom and scale $\theta^{-1/2}$, that is, a Tsallis $q$-Gaussian with
+\[
+q_r=1+\frac{2}{2a+1};
+\]
+\item the following are equivalent: the strict Feller condition $2\kappa\theta>\sigma^2$; $a>1$; returns have finite variance; $q_r<5/3$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The stationary density $p$ of \eqref{eq:feller} solves $0=-\partial_\lambda[\kappa(\theta-\lambda)p]+\tfrac12\partial_\lambda^2[\sigma^2\lambda p]$; with zero flux, $p'/p=(a-1)/\lambda-2\kappa/\sigma^2$, so $p(\lambda)\propto\lambda^{a-1}e^{-2\kappa\lambda/\sigma^2}$, a Gamma density. (ii) A normal whose precision is Gamma with shape $a$ and rate $b$ is Student-$t$ with $2a$ degrees of freedom and squared scale $b/a$; here $b/a=1/\theta$. Then $q_r=(\nu+3)/(\nu+1)=1+2/(2a+1)$. (iii) $\E[Y^2]=\E[1/\lambda]=b/(a-1)$ is finite if and only if $a>1$; and $q_r<5/3$ if and only if $2a+1>3$.
+\end{proof}
+
+The lemma is a case of superstatistics \citep{BeckCohen2003}: a normal law whose precision fluctuates by a Gamma law becomes a $q$-Gaussian. Its economic content is the equivalence in (iii). The thickness of the return tails is set by a condition on the supply of liquidity. When depth recovers fast relative to its shocks (large $a$), tails are tame and $q_r$ is close to one. As the Feller ratio approaches one, depth can come close to vanishing, and the tail index approaches $5/3$, the point beyond which return variance is infinite. Fat tails are then not a mysterious property of returns but the shadow of a liquidity condition.
+
+This is the step from Einstein's calm liquid to Beck's fluctuating liquid, traced in Section~\ref{sec:physics}, now with an economic meaning: the fluctuating medium is market liquidity, and its law of motion is Feller's.
+
+Does it matter how liquidity enters? Yes. If the same Gamma law governed the \emph{clock} of the market, so that variance rather than precision were proportional to it, as in the subordinated model of \citet{Clark1973}, returns would have kurtosis $3(1+1/a)$ and exponential tails, not power tails. Only the depth reading produces the $q$-Gaussian. The same split appears in physics: when the diffusion coefficient itself is exponentially distributed, displacements have exponential (Laplace) tails \citep{ChubynskySlater2014}, the clock reading; when the inverse temperature is Gamma-distributed, they have Tsallis power tails \citep{BeckCohen2003}, the depth reading. Market returns have power tails. A simulation of \eqref{eq:feller} with the exact transition law confirms the lemma: for $a=0.8$, $1.5$, $3$ and $6$, the stationary depth is Gamma(a) (Kolmogorov--Smirnov distance below 0.01), the fitted degrees of freedom are 1.6, 3.0, 6.1 and 11.0 against $2a=1.6$, 3, 6 and 12, the sample variance explodes below the Feller boundary and matches $b/(a-1)$ above it, and the clock reading gives kurtosis 6.74, 5.00 and 4.01 against $3(1+1/a)=6.75$, 5 and 4 for $a=0.8$, 1.5 and 3.
+
+\paragraph{The calm river: a special case.} With one river whose streams always pour the same way, the leaf and the river form a two-dimensional Markov diffusion,
+\begin{equation}
+d\log P_t=\mu\,dt+\lambda_t^{-1/2}\,dZ_t,\qquad
+d\lambda_t=\kappa(\theta-\lambda_t)\,dt+\sigma\sqrt{\lambda_t}\,dW_t ,
+\label{eq:markov}
+\end{equation}
+in which tomorrow depends only on today's price and today's depth. By It\^o's lemma the variance $v_t=1/\lambda_t$ follows
+\begin{equation}
+dv_t=v_t\big[\kappa-(\kappa\theta-\sigma^2)\,v_t\big]dt-\sigma\,v_t^{3/2}\,dW_t ,
+\label{eq:32}
+\end{equation}
+the so-called 3/2 process. This is the world of one-factor stochastic-volatility models with square-root dynamics: one river, one Feller ratio $a$, one tail index $q_r$. The variance in \eqref{eq:32} explodes exactly when depth reaches zero, so the no-drought condition of the river is also the no-explosion condition of the leaf's variance.
+
+\paragraph{The general case: streams that change regime.} My proposal is more general. The streams do not always pour the same way: in calm markets they pour with one inflow and irregularity, in stress with another. Let the regime $K_t$ follow a Markov chain, as in \citet{Hamilton1989}, and let depth follow \eqref{eq:feller} with regime-dependent $(\kappa_s,\theta_s,\sigma_s)$. Each regime then has its own Feller ratio $a_s=2\kappa_s\theta_s/\sigma_s^2$ and, by Lemma~\ref{lem:feller}, its own tail index $q_{r,s}=1+2/(2a_s+1)$. The calm river \eqref{eq:markov} is the special case $a_{\text{calm}}=a_{\text{stress}}$. The general model is still Markov, in the larger state of price, depth and regime, and this is what makes the real-time stress index of this section computable.
+
+Do the data need the general case? On the S\&P~500 from 1928 to 2026, a single Student-$t$ law, the calm-river case, gives $\nu=2.52$ and $q_r=1.57$, with log-likelihood $-34{,}897.6$. The two-regime model of Table~\ref{tab:hmm} gives $q_r=1.29$ and $1.42$, with log-likelihood $-32{,}848.8$: a likelihood ratio of 4,098 for five additional parameters, far beyond any critical value and favoured by the Bayesian information criterion as well. The calm-river model also tells a misleading story. Its tail index of 1.57 sits close to the limit $5/3$, as if the market were always on the edge of drought. That is an illusion created by mixing a calm river with a stressed one; once the regimes are separated, both lie well inside the Feller bound. Mixing regimes fattens the apparent tail, just as omitting jumps displaces fitted parameters in the companion work on omitted risk.
+
+When is the $q$-Gaussian of Lemma~\ref{lem:feller} exact for returns generated by \eqref{eq:markov}? The lemma treats depth as fixed during each return interval $\Delta$. In \eqref{eq:markov} depth moves while the leaf moves, and a return collects the variance $\int v_t\,dt$ over the interval. If depth moves slowly compared with the interval, each return sees one depth and the lemma is exact; if depth moves fast, each return averages many depths and returns become closer to normal. A simulation of \eqref{eq:markov} with $a=2$ (theory: $\nu=4$, $q_r=1.40$) gives fitted $\nu=4.00$, 4.05, 4.11, 4.74 and 8.69 for $\kappa\Delta=0.002$, 0.02, 0.2, 1 and 5. The lemma holds when liquidity is slow relative to the return interval.
+
+\paragraph{Where the skewness goes.} More or less water makes the leaf move faster or slower, never more down than up: a variance mixture of normals has zero skewness, whatever the water does. The river explains the \emph{tails}. Skewness needs a direction, a correlation between the streams and the leaf or a drift in trading time, and it belongs to the companion work on one-sided jumps, not to this paper.
+% =====================================================================
+\section{The fear side: the river of preferences}\label{sec:fear}
+% =====================================================================
+
+This section applies the general theory to preferences. The definitions of risk aversion, prudence and temperance and the HARA family are known; what is new is the reading of the Giorno--Tsallis utility as a superstatistics of fear, with an order $\eta$ that data can estimate, and the consequences of that order for the price of crash risk.
+
+% =====================================================================
+\subsection{Risk aversion, prudence and temperance}\label{sec:defs}
+% =====================================================================
+
+Each of the three attitudes is one more derivative of utility, measured relative to the one before it.
+
+\begin{definition}
+For wealth $W$ and a utility $u$ with $u'>0$,
+\begin{equation}
+\underbrace{A=-\frac{W\,u''(W)}{u'(W)}}_{\text{relative risk aversion}},\qquad
+\underbrace{\Pi=-\frac{W\,u'''(W)}{u''(W)}}_{\text{relative prudence}},\qquad
+\underbrace{T=-\frac{W\,u''''(W)}{u'''(W)}}_{\text{relative temperance}}.
+\label{eq:defs}
+\end{equation}
+\end{definition}
+
+In words:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Risk aversion} ($u''<0$): the agent dislikes variance. It prices the \emph{size} of a risk.
+\item \textbf{Prudence} ($u'''>0$): the agent dislikes downside risk more than upside risk, likes positive skewness and saves more when the future is riskier \citep{Kimball1990}. It prices the \emph{asymmetry} of a risk, and so the crash side of a jump law.
+\item \textbf{Temperance} ($u''''<0$): the agent dislikes kurtosis and avoids a second risk when already exposed to one \citep{Kimball1992}. It prices the \emph{fatness} of the tails.
+\end{itemize}
+
+Under CRRA, $u(W)=W^{1-\gamma}/(1-\gamma)$, the three are tied: $A=\gamma$, $\Pi=\gamma+1$, $T=\gamma+2$. One parameter fixes all three, at every level of wealth.
+
+How do these attitudes reach prices? Through the tilt of the pricing kernel. For a jump that moves wealth from $W$ to $W(1+R)$, the kernel weights the jump by
+\begin{equation}
+\psi(R)=\frac{u'(W(1+R))}{u'(W)},\qquad \psi(0)=1,\quad \psi'(0)=-A,\quad \psi''(0)=A\Pi,\quad \psi'''(0)=-A\Pi T.
+\label{eq:tilt}
+\end{equation}
+Risk aversion sets the slope of the tilt, prudence its curvature and temperance its third derivative. A model that fixes $\Pi$ and $T$ through $A$ fixes the shape of the tilt before seeing any price.
+
+% =====================================================================
+\subsection{The Giorno--Tsallis utility}\label{sec:gt}
+% =====================================================================
+
+\begin{definition}[Giorno--Tsallis utility]
+For $q\neq1$ and $\gamma>0$, on the range of wealth where it is increasing and concave,
+\begin{equation}
+u_q(W)=-\big[1-(1-q)\gamma W\big]^{\frac{1}{1-q}},
+\label{eq:gt}
+\end{equation}
+with jump tilt
+\begin{equation}
+\boxed{\;\psi_\eta(R)=\Big(1+\frac{A}{\eta}\,R\Big)^{-\eta},\qquad \eta=\frac{q}{q-1},\quad q=\frac{\eta}{\eta-1},\;}
+\label{eq:hara}
+\end{equation}
+where $A$ is relative risk aversion at current wealth and the order $\eta$ is a real number.
+\end{definition}
+
+The function \eqref{eq:gt} is the Tsallis $q$-exponential utility, and \eqref{eq:hara} is the tilt of the HARA family, whose marginal utility is a power of a linear function of wealth \citep{Merton1971}. I do not claim it as a new function. The name marks the parameterisation by the order $\eta$, or equivalently $q$, as a parameter to be estimated from prices, and the results below. The map between \eqref{eq:gt} and \eqref{eq:hara} was checked symbolically.
+
+\begin{proposition}[What the order $\eta$ does]\label{prop:hara}
+For the tilt \eqref{eq:hara}:
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=1pt]
+\item relative prudence and temperance are $\Pi=A\,\dfrac{\eta+1}{\eta}$ and $T=A\,\dfrac{\eta+2}{\eta}$, so $T=2\Pi-A$ for every $\eta$;
+\item $\eta=A$ gives CRRA, $\psi=(1+R)^{-A}$, with $\Pi=A+1$ and $T=A+2$;
+\item $\eta\to\infty$ (that is, $q\to1$) gives CARA, $\psi=e^{-AR}$;
+\item $\eta=-1,-2,-3$ (that is, $q=\tfrac12,\tfrac23,\tfrac34$) give quadratic, cubic and quartic utility, with the restricted values $\Pi=0$, $\Pi=A/2$ and $\Pi=2A/3$;
+\item any prudence $\Pi\neq A$ is reached by $\eta=A/(\Pi-A)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Differentiate \eqref{eq:hara} at $R=0$: $\psi'(0)=-A$, $\psi''(0)=A^2(\eta+1)/\eta$ and $\psi'''(0)=-A^3(\eta+1)(\eta+2)/\eta^2$. Compare with \eqref{eq:tilt} to get (i). Parts (ii)--(iv) follow by substitution and by $(1+x/\eta)^{-\eta}\to e^{-x}$. Part (v) solves (i) for $\eta$. All parts were also checked symbolically.
+\end{proof}
+
+\begin{center}
+\small
+\begin{tabular}{lcccl}
+\toprule
+Order $\eta$ & $q$ & Prudence $\Pi$ & Temperance $T$ & Case (with $A=3$)\\
+\midrule
+$\infty$ & 1 & 3.00 & 3.00 & CARA\\
+3.1 & 1.48 & 3.97 & 4.94 & close to CRRA\\
+3.0 & 1.50 & 4.00 & 5.00 & CRRA, $\gamma=3$\\
+2.5 & 1.67 & 4.20 & 5.40 & more prudent than CRRA\\
+0.6 & $-1.5$ & 8.00 & 13.00 & strongly prudent\\
+$-2$ & 0.67 & 1.50 & 0.00 & cubic, at the positivity bound $\Pi=A/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+So every estimate of $\eta$ has a meaning. Is $\hat\eta$ close to $\hat A$? Then CRRA is enough. Is $\hat\eta$ below $\hat A$? Then the market is more prudent than CRRA allows, and it fears the crash side of risk more than its risk aversion alone would say. The test of CRRA is one equation, $\eta=A$.
+
+\paragraph{The utility as superstatistics of fear.} Why does a power of a linear function appear at all? Because it is what an average of exponential kernels produces when the exponent is Gamma-distributed.
+
+\begin{proposition}[Superstatistics of fear]\label{prop:super}
+Let $\eta>0$ and let $G\sim\mathrm{Gamma}(\eta,1/\eta)$, a Gamma law with shape $\eta$ and mean one. Then, for every jump return with $A|R|<\eta$ when $R<0$,
+\[
+\psi_\eta(R)=\Big(1+\frac{A}{\eta}R\Big)^{-\eta}=\E\big[e^{-A\,G\,R}\big].
+\]
+The Giorno--Tsallis kernel is the average of CARA kernels whose risk aversion $A\,G$ is Gamma-distributed with mean $A$ and coefficient of variation $1/\sqrt\eta$. In particular:
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=1pt]
+\item CARA ($\eta\to\infty$) is the case of no dispersion in risk aversion;
+\item CRRA ($\eta=A$) is the case in which the coefficient of variation of risk aversion is $1/\sqrt A$, so its dispersion is tied to its level;
+\item prudence above CRRA ($\eta<A$) means more dispersed risk aversion than CRRA allows.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The Laplace transform of $\mathrm{Gamma}(\eta,1/\eta)$ is $\E[e^{-sG}]=(1+s/\eta)^{-\eta}$ for $s>-\eta$. Put $s=AR$. The coefficient of variation of a Gamma law with shape $\eta$ is $1/\sqrt\eta$. The identity was also checked by numerical integration on both sides of $R=0$.
+\end{proof}
+
+That utilities with derivatives of alternating sign are mixtures of exponential utilities is known \citep{CaballePomansky1996}. What Proposition~\ref{prop:super} adds is the reading. The mixing law is Gamma, exactly as the law of inverse temperature in the superstatistics of \citet{BeckCohen2003}, and its shape is the order $\eta$ that the data can estimate. Fear of a crash then has a concrete meaning: the more dispersed the risk aversion of the investors who price risk, the more prudent the market as a whole. On the side of returns, Lemma~\ref{lem:feller} below makes liquidity the fluctuating medium; here, risk aversion is. Two superstatistics, two Tsallis indices.
+
+% =====================================================================
+\subsection{Why the general utility is needed}\label{sec:needed}
+% =====================================================================
+
+Why not keep CRRA and let $\gamma$ do all the work? Because CRRA makes predictions about the price of crash risk that a single parameter cannot escape, and prudence is exactly what those predictions leave out. To see them, I use the jump law.
+
+\paragraph{Setting.} In state $s$ (for example, a calm or a stressed market) jumps arrive with physical intensity $\lambda(s)$, and a downward jump has log size $G>0$, so its return is $R=e^{-G}-1\in(-1,0)$. I assume $G\sim\mathrm{Gamma}(k,\theta)$ under the physical measure $\Prob$; upward jumps are treated the same way, separately. The risk-neutral jump measure is the physical one tilted by the kernel, state by state:
+\[
+\lambda^\Q\,\nu^\Q(dG)=\psi\;\lambda\,\nu(dG).
+\]
+Write $M_m=\E_\Prob[e^{-mG}]=(1+m\theta)^{-k}$ and $m_j=\E_\Prob[R^j]$, both known in closed form from $(k,\theta)$.
+
+\begin{lemma}[CRRA keeps the Gamma shape]\label{lem:crra}
+Under CRRA with $\gamma\theta<1$, $\nu^\Q=\mathrm{Gamma}\big(k,\;\theta/(1-\gamma\theta)\big)$ and $\lambda^\Q/\lambda=(1-\gamma\theta)^{-k}$.
+\end{lemma}
+
+\begin{proof}
+For a downward jump, $\psi=(1+R)^{-\gamma}=e^{\gamma G}$, and $e^{\gamma G}g_{k,\theta}(G)\propto G^{k-1}e^{-G(1/\theta-\gamma)}$, a Gamma kernel with shape $k$ and scale $\theta/(1-\gamma\theta)$. Its normalising constant is the Gamma moment-generating function $(1-\gamma\theta)^{-k}$.
+\end{proof}
+
+\begin{proposition}[A CRRA restriction with nothing to fit]\label{prop:crratest}
+Under CRRA and Gamma physical jumps, in every state,
+\[
+\text{(i) } k^\Q=k,\qquad\text{(ii) } \frac{\lambda^\Q}{\lambda}=\left(\frac{\theta^\Q}{\theta}\right)^{k}.
+\]
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:crra}, $\theta^\Q/\theta=(1-\gamma\theta)^{-1}$, so $(\theta^\Q/\theta)^k=(1-\gamma\theta)^{-k}=\lambda^\Q/\lambda$; $\gamma$ cancels.
+\end{proof}
+
+Think about what (ii) says. CRRA has one preference parameter, and it must explain two things at once: how much the market inflates the \emph{frequency} of crashes ($\lambda^\Q/\lambda$) and how much it inflates their \emph{size} ($\theta^\Q/\theta$). Once one is known, the other is fixed. Prudence is what separates them.
+
+What happens when prudence is free? Take the cubic member of the family, whose tilt is exactly quadratic in $R$:
+\begin{equation}
+\psi(R)=1-A\,R+\tfrac12 A\Pi\,R^2 .
+\label{eq:cubictilt}
+\end{equation}
+
+\begin{lemma}[Free prudence breaks the Gamma shape]\label{lem:cubic}
+Under \eqref{eq:cubictilt} with Gamma jumps,
+\[
+\frac{\lambda^\Q}{\lambda}\,\nu^\Q(dG)=\Big[c_0\,g_{k,\theta}(G)+c_1M_1\,g_{k,\theta/(1+\theta)}(G)+c_2M_2\,g_{k,\theta/(1+2\theta)}(G)\Big]dG,
+\]
+with $c_0=1+A+\tfrac12A\Pi$, $c_1=-A(1+\Pi)$, $c_2=\tfrac12A\Pi$, where $g_{k,\theta}$ is the Gamma density. The intensity ratio is $\lambda^\Q/\lambda=1-A\,m_1+\tfrac12A\Pi\,m_2$. The risk-neutral law is a mixture of three Gammas, not a single Gamma, so Proposition~\ref{prop:crratest} fails in general.
+\end{lemma}
+
+\begin{proof}
+Substitute $R=e^{-G}-1$ in \eqref{eq:cubictilt}: $\psi=c_0+c_1e^{-G}+c_2e^{-2G}$. Use $e^{-mG}g_{k,\theta}(G)=M_m\,g_{k,\theta/(1+m\theta)}(G)$. Integrating $\psi$ against $g_{k,\theta}$ gives the intensity ratio.
+\end{proof}
+
+Can the data recover risk aversion and prudence, once prudence is free? Yes.
+
+\begin{proposition}[Risk aversion and prudence are identified]\label{prop:ident}
+Let $(k,\theta)$ and $\lambda$ be known, and let two risk-neutral jump quantities be known in a state: the intensity ratio $r_1=\lambda^\Q/\lambda$ and $r_2=\lambda^\Q\E_\Q[R]/\lambda$. Under \eqref{eq:cubictilt}, $(A,\,A\Pi)$ solve
+\[
+\begin{pmatrix} -m_1 & \tfrac12 m_2\\ -m_2 & \tfrac12 m_3\end{pmatrix}
+\begin{pmatrix} A\\ A\Pi\end{pmatrix}
+=\begin{pmatrix} r_1-1\\ r_2-m_1\end{pmatrix},
+\]
+whose determinant $\tfrac12(m_2^2-m_1m_3)$ is strictly negative unless the jump size is constant. So $(A,\Pi)$ is uniquely identified.
+\end{proposition}
+
+\begin{proof}
+The two equations are $\E_\Prob[\psi]=r_1$ and $\E_\Prob[\psi R]=r_2$. Put $U=-R>0$. Then $m_1m_3=\E[U]\,\E[U^3]\ge(\E[U^2])^2=m_2^2$ by the Cauchy--Schwarz inequality applied to $U^{1/2}$ and $U^{3/2}$, with equality only if $U$ is constant.
+\end{proof}
+
+Lemmas~\ref{lem:crra}--\ref{lem:cubic} were checked numerically against direct integration (error below $10^{-12}$), and the system of Proposition~\ref{prop:ident} returns $A=3.000$ and $\Pi=8.000$ in a numerical check with those values. Note the condition in Proposition~\ref{prop:ident}: identification needs dispersed jump sizes. If every crash had the same size, frequency and size could not be told apart, and prudence would not be identified from the jump law. For the general order $\eta$, the same two equations identify $(A,\eta)$, but they are no longer linear and the risk-neutral moments are one-dimensional integrals, computed numerically.
+
+So CRRA is not wrong by assumption. It is a restriction with sharp consequences, and the Giorno--Tsallis utility is the family in which those consequences can be tested.
+
+% =====================================================================
+\subsection{What the general utility cannot do: the quartic}\label{sec:quartic}
+% =====================================================================
+
+The Giorno--Tsallis utility frees prudence but ties temperance to it: $T=2\Pi-A$ (Proposition~\ref{prop:hara}). Is that a problem? Only if the market prices the fatness of the tails separately from their asymmetry. To test that, I need one more free parameter.
+
+The best-known choice in finance is the quartic utility of \citet{Dittmar2002}, which takes utility to fourth order so that the pricing kernel is cubic in the market return. An example is
+\begin{equation}
+u(W)=W-\frac{a}{2}W^2+\frac{b}{6}W^3-\frac{c}{24}W^4,\qquad a,b,c>0,
+\label{eq:quartic}
+\end{equation}
+with $u''<0$, $u'''=b-cW>0$ and $u''''=-c<0$ on the relevant range of wealth. Its tilt is exact:
+\begin{equation}
+\psi(R)=1-A\,R+\tfrac12A\Pi\,R^2-\tfrac16A\Pi T\,R^3 ,
+\label{eq:quartictilt}
+\end{equation}
+with $A$, $\Pi$ and $T$ all free. It agrees with CRRA up to third order in $R$ if and only if $\Pi=A+1$ and $T=A+2$. With Gamma jumps, $R^3$ expands into terms $e^{-mG}$ with $m\le3$, so by the argument of Lemma~\ref{lem:cubic} the risk-neutral jump law is a mixture of four Gammas and stays in closed form.
+
+The two utilities are complements. The Giorno--Tsallis utility is the natural first model: two parameters, every estimate meaningful, CRRA as one equation. The quartic then asks whether temperance needs its own parameter, that is, whether $T=2\Pi-A$ holds in the data.
+
+\subsection{What published estimates say about the order of fear}\label{sec:literature}
+
+Has anyone measured $\eta$? Not under that name. Because the Giorno--Tsallis utility is a HARA utility, $\eta$ has appeared before as the shape parameter of HARA pricing kernels in asset-pricing models \citep{Luders2002}, and CRRA has always been the HARA case with no shift. What is new is what the restriction means. In the superstatistics of fear, $\eta=A$ says that the coefficient of variation of risk aversion across investors is exactly $1/\sqrt{A}$. CRRA is therefore not an absence of disagreement about crashes; it is a precise amount of disagreement, tied to the mean. If fear is spread more widely, $\eta<A$; if less, $\eta>A$; CARA is no spread at all.
+
+Can published measurements already say where $\eta$ lies? Proposition~\ref{prop:moments} gives a way: risk aversion and prudence measured on the same people at the same point give $\eta=A/(\Pi-A)$, and $\eta$ depends only on the ratio $\Pi/A$. Few studies measure both without imposing a utility family that ties them; estimates obtained by fitting CRRA, such as the relative prudence of about two in \citet{NoussairTrautmannvandeKuilen2014}, cannot test CRRA and are left out. Three sources remain.
+
+\begin{center}\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{3.1cm}p{4.4cm}cp{2.2cm}p{3.6cm}@{}}
+\toprule
+Source & Measurement & $\Pi/A$ & $\eta$ & Reading \\
+\midrule
+\citet{BostianHeinzel2011} & lab saving; relative, subject averages & 1.89 & 1.12 & $\eta<A=2.06$: wider than CRRA \\
+\citet{LauYoo2025} & lab lotteries; income 400 & 5.41 & 0.23 (0.05--0.59) & very wide spread \\
+\citet{LauYoo2025} & lab lotteries; income 700 & 1.10 & 10.3 (0.16--24.2) & imprecise \\
+\citet{LauYoo2025} & lab lotteries; incomes 500, 600 & $<1$ & --- & $\Pi<A$: outside the class \\
+\citet{ChristelisEtAl2020} & household Euler equation; $\Pi\approx1.93$ & --- & $A/(1.93-A)$ & requires $A<1.93$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Intervals for \citet{LauYoo2025} are 90\% ranges from 200,000 draws of their reported means and standard errors, drawn independently because their covariance is not reported; I take their indices from the 2022 working-paper version. \citet{BostianHeinzel2011} report no standard errors. \citet{ChristelisEtAl2020} identify prudence from the Euler equation without a utility family but do not measure risk aversion in the same sample, so their estimate gives $\eta$ only as a function of $A$: $\eta=A$ requires $A\approx1$, the log investor.
+
+What does this say? Three things, and the third is an honest negative. First, where $\eta$ can be read, it is not pinned down: it ranges from about $0.2$ to about $10$, and the most direct relative estimate puts it at about half of $A$, fear spread more widely than CRRA allows. Second, CRRA survives only in a narrow corner: with household prudence near two it requires risk aversion near one. Third, in part of the income range of \citet{LauYoo2025} prudence falls below risk aversion. That violates $\Pi\ge A$, which every General Giorno utility obeys, and with it decreasing absolute risk aversion, which CRRA and HARA obey too. Laboratory stakes are small, the samples differ, and the measured indices move with income, so none of this is an estimate of the order of fear. It is the gap that the theory opens: a parameter with a clear meaning, a sharp test, and no estimate. Estimating it is left for future research.
+
+% =====================================================================
+\section{Evidence: a century of the S\&P~500}\label{sec:physical}
+% =====================================================================
+
+A pricing kernel compares two measures: how the market prices a state and how often the state happens. The preference side, $(A,\eta)$, is left for future research. The physical side needs only returns, and it can be estimated now. Two of its results matter for the theory: the tail index $q_r$ in each state, and the dates of the states themselves.
+
+\paragraph{Model and data.} I use daily log returns of the S\&P~500 from 3 January 1928 to 12 November 2026 (24,833 days), and, as a check, the sub-sample from 1990 (9,277 days). Let $K_t\in\{0,1\}$ be a two-state Markov chain (calm, stress) with transition probabilities $p_{00},p_{11}$. Returns follow
+\begin{equation}
+Y_t=\mu_{K_t}+s_{K_t}X_t-B^-_tG^-_t+B^+_tG^+_t,\qquad X_t\sim t_{\nu_{K_t}},
+\label{eq:hmm14}
+\end{equation}
+with independent Bernoulli jump indicators of probability $\varepsilon^\mp_{K_t}$ and Gamma jump sizes $G^\mp$, the physical counterpart of the Gamma jump law of Section~\ref{sec:needed}. Each Student-$t$ regime is a Tsallis $q$-Gaussian with $q_r=(\nu+3)/(\nu+1)$. The model is estimated by maximum likelihood with the exact forward filter, integrating the jumps by Gauss--Laguerre quadrature. The stress index is the real-time probability $b_t=\Pr(K_t=1\mid Y_{1:t})$, which uses only information up to day $t$.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Physical side of the S\&P~500: two-state Student-$t$ model with and without Gamma jumps}
+\label{tab:hmm}
+\begin{tabular}{lcccc}
+\toprule
+& \multicolumn{2}{c}{1928--2026} & \multicolumn{2}{c}{1990--2026}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+& No jumps & With jumps & No jumps & With jumps\\
+\midrule
+Tail index $q_r$, calm & 1.29 & 1.28 & 1.28 & 1.25\\
+Tail index $q_r$, stress & 1.42 & 1.43 & 1.35 & 1.38\\
+Degrees of freedom $\nu$, calm / stress & 5.95 / 3.78 & 6.26 / 3.66 & 6.23 / 4.66 & 6.99 / 4.33\\
+Persistence $p_{00}$ / $p_{11}$ & 0.994 / 0.985 & 0.994 / 0.985 & 0.992 / 0.985 & 0.992 / 0.984\\
+Down-jump probability, calm / stress & --- & 0.029 / 0.099 & --- & 0.026 / 0.131\\
+Down-jump size: mean (sd), \% & --- & 1.18 (0.10) & --- & 1.34 (0.10)\\
+Log-likelihood & $-32{,}848.8$ & $-32{,}831.7$ & $-12{,}350.5$ & $-12{,}338.5$\\
+Likelihood ratio & & 34.1 & & 24.0\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{minipage}{0.92\textwidth}\footnotesize
+Daily log returns in percent. Up-jump probabilities are below 0.003 in every state and both samples. The likelihood ratio does not have a standard $\chi^2$ distribution, because the null of no jumps puts the jump probabilities on the boundary of the parameter space \citep{Andrews2001}.
+\end{minipage}
+\end{table}
+
+\paragraph{The tail index.} Table~\ref{tab:hmm} shows the first result. The tail index is about 1.28 in calm markets in both samples, and 1.38 to 1.43 in stress, where the degrees of freedom fall below four over the long sample. The shape of risk, not only its size, changes with the state. This is the $q_r$ of Section~\ref{sec:programme}.
+
+
+\paragraph{An honest negative result on the jumps.} Adding Gamma jumps raises the likelihood, but the jump law does not become a law of crashes. In both samples it collapses to an almost fixed downward shift of about 1.2 to 1.3\% (standard deviation 0.1\%), which fires on about 3\% of calm days and 10 to 13\% of stressed days, while upward jumps vanish. Even with 1929, the 1930s and 1987 in the sample, the largest crashes are absorbed by the Student-$t$ tail of the stress regime, not by the jump component. The jump component carries the \emph{asymmetry} that a symmetric Student-$t$ cannot produce. This matters for the theory: Proposition~\ref{prop:ident} identifies prudence only when jump sizes are dispersed, and a fixed-size jump is exactly the case it excludes. A model with a skewed diffusion and Gamma jumps, in which the jumps are free to capture crashes alone, is the natural next step.
+
+\paragraph{A stress index.} Figure~\ref{fig:stress} shows the second result. The stress regime covers 27\% of trading days since 1928 and forms 28 episodes of 60 trading days or more, listed in Table~\ref{tab:episodes} of the Appendix; they match the history of the market, from 1929--1935 and 1937--1939 to 1987, 2000--2003, 2008--2009, 2020 and 2022. The key test uses only the belief held the day before each crash, so it involves no hindsight. Of the 15 worst days of the century, 14 came when the real-time stress probability was already between 0.93 and 0.985, including 19 October 1987 ($-22.9\%$), 28 October 1929 ($-13.9\%$), 16 March 2020 ($-12.8\%$) and 15 October 2008 ($-9.5\%$). The one exception is 3 September 1946 ($-10.4\%$), with a belief of 0.37. Crashes do not come out of calm; they come inside the stress regime.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{stress_index_1928_2026.png}
+\caption{Stress index of the S\&P~500, 1928--2026. (a) Index level (log scale), with the stress regime shaded (smoothed probability above 0.5). (b) Real-time stress probability $b_t$ at each close; dots mark the 15 worst days at the belief held the day before.}
+\label{fig:stress}
+\end{figure}
+
+What does the index measure, and what does it not? It dates when risk takes its fat-tailed shape. It does not, by itself, measure fear. Whether agents' prudence, and so $q_u$, rises on these dates is the open question, and an estimate of the order $\eta$ on calm and stressed days will answer it. The same filter runs at any frequency: on 1- or 5-minute returns it gives an intraday stress index.
+
+% =====================================================================
+\section{Predictions}\label{sec:predictions}
+% =====================================================================
+
+The theory makes the following predictions. I state them so that other researchers can test them directly.
+
+\begin{prediction}[Shape invariance under CRRA]\label{pred:shape}
+If agents have CRRA utility and physical crash sizes are Gamma, the risk-neutral crash-size law has the same Gamma shape $k$ as the physical law, and the inflation of crash frequency equals the inflation of crash scale raised to the power $k$ (Proposition~\ref{prop:crratest}). A risk-neutral law with a different shape, or frequency and size inflated in other proportions, rejects CRRA.
+\end{prediction}
+
+\begin{prediction}[The order of the kernel]\label{pred:order}
+Within the Giorno--Tsallis family, $\hat\eta=\hat A$ under CRRA. An estimate $\hat\eta<\hat A$ means prudence above $A+1$; an estimate $\hat\eta>\hat A$ means prudence below it.
+\end{prediction}
+
+\begin{prediction}[Prudence needs large jumps]\label{pred:large}
+By \eqref{eq:tilt}, risk aversion enters the tilt at first order in the jump return and prudence only at second order, through $\tfrac12A\Pi R^2$. For two kernels with the same $A$, the difference in prudence moves jump prices in proportion to $\E[R^2]$, which is small when jumps are small. Prudence therefore matters little for assets with small, frequent jumps and much more for assets exposed to rare, large crashes. If CRRA and the general utility price crash risk equally well for broad indices but differ for single stocks or emerging-market indices with large jumps, the difference is prudence.
+\end{prediction}
+
+\begin{prediction}[Prudence over the cycle]\label{pred:cycle}
+If prudence moves with the state of the market while risk aversion does not, the curvature of the tilt changes while its slope stays fixed, so the price of extreme outcomes moves relative to the price of ordinary ones. Under CRRA, prudence can move only together with $\gamma$, so slope and curvature always move in a fixed proportion, and the price of the tails cannot move independently of the price of variance. The theory does not fix whether prudence is higher in calm or in stressed markets.
+\end{prediction}
+
+\begin{prediction}[Wealth effects]\label{pred:wealth}
+In Giorno--Tsallis form, wealth effects in absolute risk aversion correspond to $q\neq1$, and decreasing absolute risk aversion to $q>1$. An estimate $\hat q$ close to one means no wealth effects; $\hat q>1$ measures their strength.
+\end{prediction}
+
+% =====================================================================
+\section{Place in the Giorno--Tsallis programme}\label{sec:programme}
+% =====================================================================
+
+The research programme started in 1993 with the Quantum of Knowledge Theory \citep{Dias1993}. That dissertation used It\^o's calculus and derived a Gamma boundary distribution; the Gamma law is again at the centre of this paper, now as the law of liquidity and of fear. The programme went on to the measurement of the cyclical component of economic time series (2004, 2010) and to a new methodology for true cycles (2026). Today it is one programme, ``A New Dynamic Economic and Democratic Theory: Institutions, Traps, Growth Miracles, True Cycles and Market Asset Behavior''. Its causal chain runs from Vox Populi, the voice of the people, which induces quanta of change; to institutions, which turn those quanta into economic and social policies; to the expected return set by institutions, which decides between growth miracles and traps; to the trend and the true cycle; and finally to asset prices. This paper sits at the last link, market asset behavior: it describes how prices move on the river of liquidity and how investors fear the fall. The whole programme is at \url{https://github.com/profdrgiorno}.
+
+Why does this utility fit the Giorno--Tsallis programme so naturally? Because the programme already has a $q$. Every Student-$t$ regime in its return models is a Tsallis $q$-Gaussian with $q_r=(\nu+3)/(\nu+1)$, where $\nu$ is the degrees of freedom. The Giorno--Tsallis utility brings a second $q$, the order $q_u$ of the pricing kernel. One describes how often extreme returns happen; the other describes how much people fear them.
+
+Are they the same number? No, and they should not be treated as one. $q_r$ belongs to the physical measure and is estimated from returns. $q_u$ belongs to preferences, and its estimation is left for future research. Nothing in the theory forces them to be equal: a market whose returns have fat tails need not be populated by agents with matching preferences, and treating the two as one number would hide exactly what a pricing kernel measures. With two $q$'s, the question changes from whether they are equal to how they move together, across markets and over the cycle. That co-movement is the link between the shape of risk and the shape of fear. Both indices come from the same superstatistics: $q_r$ from Gamma-distributed liquidity (Lemma~\ref{lem:feller}), $q_u$ from Gamma-distributed risk aversion (Proposition~\ref{prop:super}).
+
+The utility also connects to the other papers of the programme. Paper III proves that endogenous crashes require wealth effects; Prediction~\ref{pred:wealth} turns that condition into something that can be measured. Papers V and VI find that traded price levels show no genuine cycle; the Giorno--Tsallis utility offers a place where the cycle can live instead, in the shape of the pricing kernel, and so in the price of crash risk. The programme ends with market asset behavior; this paper gives that behavior a preference parameter that can be measured.
+
+% =====================================================================
+\section{Conclusion}\label{sec:conclusion}
+% =====================================================================
+
+I began with a leaf on a river, and with a simple question: how much do investors fear a crash? Under CRRA the question has no empirical answer, because prudence is fixed by risk aversion before any price is seen. The Giorno--Tsallis utility gives the question an answer that the data can supply. Its order $\eta$, or Tsallis index $q$, is a real number to be estimated; it nests CARA, CRRA and the polynomial utilities; and it turns the test of CRRA into one equation. Because a crash is a jump, the theory speaks through the jump law: CRRA keeps the Gamma shape of crash sizes and ties crash frequency to crash size with nothing to fit, while free prudence breaks both, and risk aversion and prudence are identified whenever crash sizes are dispersed.
+
+The general utility is therefore needed not because CRRA must be wrong, but because only inside a larger family can CRRA be tested at all. On the physical side, a century of S\&P~500 returns gives a tail index $q_r$ that rises from about 1.28 in calm markets to 1.43 in stress, and a stress index whose dates hold 14 of the 15 worst days of the century. On the preference side, one parameter is left open for future research: the order $\eta$, or $q_u$, with CRRA as the equality $\eta=A$. Whether the market's fear of crashes is the one CRRA assumes is now an empirical question, and the stress index tells us on which days to ask it.
+
+Questions I leave open for the young generation: Does prudence rise at cycle peaks or at troughs? Which state of the market, a stress regime or the true cycle, is the right state for measuring fear? And when the data fix the order $\eta$, is it close to risk aversion, as CRRA says, or does temperance need its own parameter, as the quartic allows?
+
+This paper began with a leaf on a river in the Pantanal, watched from a fishing boat. That observation led, step by step, from Brown's pollen and Einstein's calm liquid to a river whose seasons change, to a general theory of risk and fear, and to the General Giorno Utility. It has also led to the edge of what I know. The published measurements of prudence do not pin down the order of fear, and in part of the evidence prudence falls below risk aversion, which no General Giorno utility allows; the law of fear may itself change with wealth, as the law of the water changes with the seasons. Here my knowledge reaches its limit, and the river needs other scientists to go further. I do not ask them to accept the theory. I ask them to test it: to estimate the order of fear, to take the theory further where the data agree, and to reject it where they do not. I will not change the evidence to fit the theory; I will improve the theory to explain the evidence. Every barrier broken leads to the next one, and that is how a river of knowledge keeps flowing.
+
+
+% =====================================================================
+\section*{On the use of artificial intelligence}
+% =====================================================================
+
+This paper was written with the help of an artificial-intelligence assistant (Claude, by Anthropic), and I want to say clearly how the work was divided, because I believe the division matters for science.
+
+The human part is abstraction, imagination, real ideas and the proposition of problems. The image of the leaf on the river, the question of what Einstein's calm liquid leaves out, the reading of the Markov diffusion as the calm-river special case of a more general proposal, the idea of a utility whose order the data choose, and the decision to connect physics and economics in one theory came from the author. So did the supervision of the work: every result was questioned, every claim was checked against its source, and every choice of what to keep, what to reject and what to leave for future research was the author's.
+
+The assistant's part was to help: to search the literature and find the papers each question led to, to connect ideas across fields, to help write and check the propositions and their proofs, and to run the simulations and estimations that tested them. Several of its suggestions were corrected or rejected along the way, and the responsibility for every statement in the paper remains the author's.
+
+% =====================================================================
+\appendix
+\section{Stress episodes of the S\&P~500, 1928--2026}
+% =====================================================================
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Stress episodes: smoothed stress probability above 0.5, gaps under 21 trading days merged, 60 trading days or more}
+\label{tab:episodes}
+\begin{tabular}{llrrlr}
+\toprule
+Start & End & Days & Worst day (\%) & Worst date & Annual vol.\ (\%)\\
+\midrule
+1928-11-28 & 1929-04-09 & 89 & $-4.16$ & 1929-03-25 & 20.9\\
+1929-07-25 & 1930-01-07 & 112 & $-13.86$ & 1929-10-28 & 52.0\\
+1930-03-26 & 1935-12-19 & 1429 & $-10.50$ & 1935-04-16 & 39.8\\
+1936-02-17 & 1936-05-28 & 73 & $-3.99$ & 1936-03-09 & 22.9\\
+1936-08-20 & 1936-12-01 & 69 & $-6.02$ & 1936-09-16 & 23.1\\
+1937-03-09 & 1939-09-22 & 639 & $-9.56$ & 1937-10-18 & 32.2\\
+1946-08-22 & 1946-12-10 & 75 & $-10.44$ & 1946-09-03 & 34.7\\
+1970-04-22 & 1970-07-16 & 61 & $-2.81$ & 1970-05-25 & 23.6\\
+1974-05-09 & 1975-05-02 & 249 & $-3.74$ & 1974-11-18 & 22.4\\
+1980-09-17 & 1980-12-17 & 64 & $-2.58$ & 1980-12-08 & 18.8\\
+1982-07-28 & 1983-02-24 & 148 & $-4.05$ & 1982-10-25 & 21.5\\
+1987-08-24 & 1988-02-10 & 119 & $-22.90$ & 1987-10-19 & 48.0\\
+1990-08-02 & 1990-11-15 & 75 & $-3.07$ & 1990-08-06 & 21.8\\
+1997-10-16 & 1998-01-26 & 69 & $-7.11$ & 1997-10-27 & 24.5\\
+1998-07-21 & 1998-10-19 & 64 & $-7.04$ & 1998-08-31 & 31.9\\
+1998-11-20 & 1999-06-17 & 143 & $-2.73$ & 1999-03-23 & 19.6\\
+1999-07-20 & 1999-11-01 & 74 & $-2.85$ & 1999-10-15 & 20.0\\
+2000-01-03 & 2000-06-27 & 123 & $-6.00$ & 2000-04-14 & 25.0\\
+2000-09-27 & 2001-12-05 & 297 & $-5.05$ & 2001-09-17 & 22.5\\
+2002-04-10 & 2003-07-07 & 313 & $-4.24$ & 2002-09-03 & 25.7\\
+2007-10-26 & 2008-04-02 & 108 & $-3.25$ & 2008-02-05 & 23.7\\
+2008-06-04 & 2009-08-21 & 308 & $-9.47$ & 2008-10-15 & 42.0\\
+2010-04-26 & 2010-09-07 & 94 & $-3.98$ & 2010-05-20 & 24.4\\
+2011-07-11 & 2011-12-22 & 117 & $-6.90$ & 2011-08-08 & 31.4\\
+2015-12-01 & 2016-03-01 & 62 & $-2.53$ & 2016-01-13 & 20.6\\
+2018-10-10 & 2019-01-07 & 60 & $-3.34$ & 2018-10-10 & 25.9\\
+2020-02-21 & 2020-07-13 & 99 & $-12.77$ & 2020-03-16 & 52.0\\
+2021-11-26 & 2023-03-22 & 331 & $-4.42$ & 2022-09-13 & 22.8\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\begin{thebibliography}{99}
+\small
+% Note: verify volume and page numbers against the publishers' pages before submission.
+
+\bibitem[Andrews(2001)]{Andrews2001}
+Andrews, D.~W.~K. (2001). Testing when a parameter is on the boundary of the maintained hypothesis. \emph{Econometrica}, 69(3), 683--734.
+
+\bibitem[Arrow(1965)]{Arrow1965}
+Arrow, K.~J. (1965). \emph{Aspects of the Theory of Risk-Bearing}. Helsinki: Yrj\"o Jahnsson Foundation.
+
+\bibitem[Bachelier(1900)]{Bachelier1900}
+Bachelier, L. (1900). Th\'eorie de la sp\'eculation. \emph{Annales scientifiques de l'\'Ecole Normale Sup\'erieure}, 17, 21--86.
+
+\bibitem[Beck and Cohen(2003)]{BeckCohen2003}
+Beck, C., and Cohen, E.~G.~D. (2003). Superstatistics. \emph{Physica A}, 322, 267--275.
+
+\bibitem[Beck et~al.(2005)]{BeckCohenSwinney2005}
+Beck, C., Cohen, E.~G.~D., and Swinney, H.~L. (2005). From time series to superstatistics. \emph{Physical Review E}, 72, 056133.
+
+\bibitem[Bernstein(1929)]{Bernstein1929}
+Bernstein, S. (1929). Sur les fonctions absolument monotones. \emph{Acta Mathematica}, 52, 1--66.
+
+\bibitem[Bostian and Heinzel(2011)]{BostianHeinzel2011}
+Bostian, A.~J.~A. and Heinzel, C. (2011). Prudential saving: Evidence from a laboratory experiment. Working paper, presented at the 26th Annual Congress of the European Economic Association, Oslo.
+
+\bibitem[Brockett and Golden(1987)]{BrockettGolden1987}
+Brockett, P.~L., and Golden, L.~L. (1987). A class of utility functions containing all the common utility functions. \emph{Management Science}, 33(8), 955--964.
+
+\bibitem[Brown(1828)]{Brown1828}
+Brown, R. (1828). A brief account of microscopical observations made in the months of June, July and August 1827, on the particles contained in the pollen of plants; and on the general existence of active molecules in organic and inorganic bodies. \emph{Philosophical Magazine}, 4(21), 161--173.
+
+\bibitem[Caball\'e and Pomansky(1996)]{CaballePomansky1996}
+Caball\'e, J., and Pomansky, A. (1996). Mixed risk aversion. \emph{Journal of Economic Theory}, 71(2), 485--513.
+
+\bibitem[Chechkin et~al.(2017)]{ChechkinSenoMetzlerSokolov2017}
+Chechkin, A.~V., Seno, F., Metzler, R., and Sokolov, I.~M. (2017). Brownian yet non-Gaussian diffusion: From superstatistics to subordination of diffusing diffusivities. \emph{Physical Review X}, 7, 021002.
+
+\bibitem[Christelis et~al.(2020)]{ChristelisEtAl2020}
+Christelis, D., Georgarakos, D., Jappelli, T., and van Rooij, M. (2020). Consumption uncertainty and precautionary saving. \emph{Review of Economics and Statistics}, 102(1), 148--161.
+
+\bibitem[Chubynsky and Slater(2014)]{ChubynskySlater2014}
+Chubynsky, M.~V., and Slater, G.~W. (2014). Diffusing diffusivity: A model for anomalous, yet Brownian, diffusion. \emph{Physical Review Letters}, 113, 098302.
+
+\bibitem[Clark(1973)]{Clark1973}
+Clark, P.~K. (1973). A subordinated stochastic process model with finite variance for speculative prices. \emph{Econometrica}, 41(1), 135--155.
+
+\bibitem[Cox et~al.(1985)]{CoxIngersollRoss1985}
+Cox, J.~C., Ingersoll, J.~E., and Ross, S.~A. (1985). A theory of the term structure of interest rates. \emph{Econometrica}, 53(2), 385--407.
+
+\bibitem[Dittmar(2002)]{Dittmar2002}
+Dittmar, R.~F. (2002). Nonlinear pricing kernels, kurtosis preference, and evidence from the cross section of equity returns. \emph{Journal of Finance}, 57(1), 369--403.
+
+\bibitem[Dias(1993)]{Dias1993}
+Dias, J. (1993). \emph{The Quantum of Knowledge Theory}. PhD Dissertation, Department of Economics, University of South Carolina, Columbia, SC.
+
+\bibitem[Einstein(1905)]{Einstein1905}
+Einstein, A. (1905). \"Uber die von der molekularkinetischen Theorie der W\"arme geforderte Bewegung von in ruhenden Fl\"ussigkeiten suspendierten Teilchen. \emph{Annalen der Physik}, 17, 549--560.
+
+\bibitem[Fang and Lai(1997)]{FangLai1997}
+Fang, H., and Lai, T.-Y. (1997). Co-kurtosis and capital asset pricing. \emph{The Financial Review}, 32(2), 293--307.
+
+\bibitem[Feller(1951)]{Feller1951}
+Feller, W. (1951). Two singular diffusion problems. \emph{Annals of Mathematics}, 54(1), 173--182.
+
+\bibitem[Hamilton(1989)]{Hamilton1989}
+Hamilton, J.~D. (1989). A new approach to the economic analysis of nonstationary time series and the business cycle. \emph{Econometrica}, 57(2), 357--384.
+
+\bibitem[Harvey and Siddique(2000)]{HarveySiddique2000}
+Harvey, C.~R., and Siddique, A. (2000). Conditional skewness in asset pricing tests. \emph{Journal of Finance}, 55(3), 1263--1295.
+
+\bibitem[It\^o(1944)]{Ito1944}
+It\^o, K. (1944). Stochastic integral. \emph{Proceedings of the Imperial Academy, Tokyo}, 20(8), 519--524.
+
+\bibitem[Kimball(1990)]{Kimball1990}
+Kimball, M.~S. (1990). Precautionary saving in the small and in the large. \emph{Econometrica}, 58(1), 53--73.
+
+\bibitem[Kimball(1992)]{Kimball1992}
+Kimball, M.~S. (1992). Precautionary motives for holding assets. In P.~Newman, M.~Milgate and J.~Eatwell (eds.), \emph{The New Palgrave Dictionary of Money and Finance}. London: Macmillan.
+
+\bibitem[Kraus and Litzenberger(1976)]{KrausLitzenberger1976}
+Kraus, A., and Litzenberger, R.~H. (1976). Skewness preference and the valuation of risky assets. \emph{Journal of Finance}, 31(4), 1085--1100.
+
+\bibitem[Lau and Yoo(2025)]{LauYoo2025}
+Lau, M.~I. and Yoo, H.~I. (2025). Structural estimation of higher order risk preferences. \emph{Econometrica}, 93(5), 1855--1883.
+
+\bibitem[L\"uders(2002)]{Luders2002}
+L\"uders, E. (2002). Asset prices and alternative characterizations of the pricing kernel. ZEW Discussion Paper 02-10, Mannheim.
+
+\bibitem[Madan and Seneta(1990)]{MadanSeneta1990}
+Madan, D.~B. and Seneta, E. (1990). The variance gamma (V.G.) model for share market returns. \emph{Journal of Business}, 63(4), 511--524.
+
+\bibitem[Mandelbrot(1963)]{Mandelbrot1963}
+Mandelbrot, B. (1963). The variation of certain speculative prices. \emph{Journal of Business}, 36(4), 394--419.
+
+\bibitem[Markov(1906)]{Markov1906}
+Markov, A.~A. (1906). Extension of the law of large numbers to quantities depending on each other (in Russian). \emph{Izvestiya Fiziko-Matematicheskogo Obshchestva pri Kazanskom Universitete}, 2nd series, 15, 135--156.
+
+\bibitem[Merton(1971)]{Merton1971}
+Merton, R.~C. (1971). Optimum consumption and portfolio rules in a continuous-time model. \emph{Journal of Economic Theory}, 3(4), 373--413.
+
+\bibitem[Noussair et~al.(2014)]{NoussairTrautmannvandeKuilen2014}
+Noussair, C.~N., Trautmann, S.~T., and van de Kuilen, G. (2014). Higher order risk attitudes, demographics, and financial decisions. \emph{Review of Economic Studies}, 81(1), 325--355.
+
+\bibitem[Praetz(1972)]{Praetz1972}
+Praetz, P.~D. (1972). The distribution of share price changes. \emph{Journal of Business}, 45, 49--55.
+
+\bibitem[Pratt(1964)]{Pratt1964}
+Pratt, J.~W. (1964). Risk aversion in the small and in the large. \emph{Econometrica}, 32(1/2), 122--136.
+
+\bibitem[Tsallis(1988)]{Tsallis1988}
+Tsallis, C. (1988). Possible generalization of Boltzmann--Gibbs statistics. \emph{Journal of Statistical Physics}, 52(1--2), 479--487.
+
+\bibitem[Van der Straeten and Beck(2009)]{VanderStraetenBeck2009}
+Van der Straeten, E., and Beck, C. (2009). Superstatistical fluctuations in time series: Applications to share-price dynamics and turbulence. \emph{Physical Review E}, 80, 036108.
+
+\bibitem[Wang et~al.(2009)]{WangAnthonyBaeGranick2009}
+Wang, B., Anthony, S.~M., Bae, S.~C., and Granick, S. (2009). Anomalous yet Brownian. \emph{Proceedings of the National Academy of Sciences}, 106(36), 15160--15164.
+
+\end{thebibliography}
+
+\end{document}

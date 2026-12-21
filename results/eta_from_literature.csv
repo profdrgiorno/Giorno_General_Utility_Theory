@@ -1,0 +1,6 @@
+source,point,A,Pi,ratio,eta,P_Pi_gt_A,eta_90
+"Lau and Yoo (lab, Denmark, n=123)",income 400 DKK,0.097,0.525,5.41,0.23,1.0,0.05-0.59
+"Lau and Yoo (lab, Denmark, n=123)",income 500 DKK,0.136,0.015,0.11,,0.083,Pi<A
+"Lau and Yoo (lab, Denmark, n=123)",income 600 DKK,0.469,-0.131,-0.28,,0.0,Pi<A
+"Lau and Yoo (lab, Denmark, n=123)",income 700 DKK,0.349,0.383,1.1,10.26,0.56,0.16-24.22
+"Bostian and Heinzel (lab saving, n~15)","relative, averages",2.06,3.9,1.89,1.12,,no SEs
